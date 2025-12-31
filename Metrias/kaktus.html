@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaktüs - AI Asistan | METRIA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Holographic Aurora Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -25%;
+            width: 150%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(52, 211, 153, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(5, 150, 105, 0.1) 0%, transparent 50%);
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            animation: aurora 20s ease-in-out infinite;
+        }
+        
+        @keyframes aurora {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10%, -5%) scale(1.1); }
+            66% { transform: translate(-10%, 5%) scale(0.95); }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .glass-strong {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Custom Colors */
+        .text-gold {
+            color: #F5E6D3;
+        }
+        
+        .bg-gold {
+            background-color: #F5E6D3;
+        }
+        
+        .border-gold {
+            border-color: #F5E6D3;
+        }
+        
+        .text-cactus {
+            color: #4ade80;
+        }
+        
+        .bg-cactus {
+            background-color: #4ade80;
+        }
+        
+        .bg-deep-navy {
+            background-color: #050A14;
+        }
+        
+        /* Logo Animation */
+        .logo-m {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #F5E6D3;
+            text-shadow: 0 0 20px rgba(245, 230, 211, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(245, 230, 211, 0.5); }
+            to { text-shadow: 0 0 20px rgba(245, 230, 211, 0.8), 0 0 30px rgba(245, 230, 211, 0.4); }
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #4ade80;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+        }
+        
+        .nav-link:hover {
+            color: #4ade80;
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar Parıltı Efekti */
+        @keyframes navbarSparkle {
+            0%, 100% {
+                box-shadow: 0 2px 20px rgba(74, 222, 128, 0.1);
+            }
+            50% {
+                box-shadow: 0 2px 40px rgba(74, 222, 128, 0.3);
+            }
+        }
+        
+        nav.glass-strong {
+            animation: navbarSparkle 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        nav.glass-strong:hover {
+            background: rgba(5, 10, 20, 0.85);
+            box-shadow: 0 4px 30px rgba(74, 222, 128, 0.4);
+        }
+        
+        /* Chat Message Animation */
+        .chat-message {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stat Card Hover */
+        .stat-card {
+            transition: all 0.3s ease;
+            background: rgba(10, 10, 10, 0.6) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(52, 211, 153, 0.3) !important;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+            border-color: rgba(52, 211, 153, 0.6) !important;
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            transition: all 0.3s ease;
+            background: rgba(10, 10, 10, 0.5) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(52, 211, 153, 0.25) !important;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+            border-color: rgba(52, 211, 153, 0.5) !important;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Typing Indicator */
+        .typing-indicator span {
+            animation: blink 1.4s infinite both;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0; }
+            40% { opacity: 1; }
+        }
+        
+        /* Carousel */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(74, 222, 128, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            background: #4ade80;
+            width: 24px;
+            border-radius: 5px;
+        }
+        
+        /* Logo Image */
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: rgba(5, 10, 20, 0.95);
+            border: 2px solid rgba(74, 222, 128, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(74, 222, 128, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #4ade80;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-strong">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="navbar-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="logo.jpg" alt="Metria Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span style="color: white; font-weight: 700; font-size: 1.2rem; font-family: 'Inter', sans-serif;">METRIA</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 ml-auto mr-6">
+                    <a href="index.html" class="nav-link text-white font-medium">Ana Sayfa</a>
+                    <a href="hizmetler.html" class="nav-link text-white font-medium">Hizmetlerimiz</a>
+                    <a href="yukle.html" class="nav-link text-white font-medium">Evinizi Yükleyin</a>
+                    <a href="ev.html" class="nav-link text-white font-medium">Evinizi Bulun</a>
+                    <a href="kaktus.html" class="nav-link text-cactus font-medium">Kaktüs</a>
+                    <a href="iletisim.html" class="nav-link text-white font-medium">İletişim</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button onclick="openLoginModal()" class="border-2 border-cactus text-cactus px-6 py-2 rounded-lg font-semibold hover:bg-cactus hover:text-black transition-all duration-300">
+                    Giriş Yap
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <section class="pt-32 pb-20 px-6 min-h-screen" style="position: relative; z-index: 1;">
+        <div class="container mx-auto max-w-6xl">
+            
+            <!-- CTA Section Top -->
+            <div class="text-center mb-16">
+                <h3 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    <span class="text-cactus">Kaktüs</span> ile Sohbete Başlayın!
+                </h3>
+                <p class="text-gray-300 mb-8 text-lg max-w-2xl mx-auto">
+                    Ücretsiz olarak hemen şimdi AI asistanınızla sohbete başlayın ve hayalinizdeki evi bulun.
+                </p>
+                <button onclick="document.getElementById('chatbot').scrollIntoView({ behavior: 'smooth' })" class="bg-gradient-to-r from-emerald-500 to-green-500 text-white px-10 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition-all transform hover:scale-105">
+                    <i class="fas fa-comments mr-2"></i>
+                    Hemen Sohbet Başlat
+                </button>
+            </div>
+            
+            <!-- Chatbot Section -->
+            <div class="mb-20" id="chatbot">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center space-x-3 mb-4">
+                        <img src="kaktuslogo.png" alt="Kaktüs Logo" style="height: 100px; width: auto;">
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                        Kaktüs<span class="text-cactus"> AI</span> Asistan
+                    </h2>
+                    <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                        Ev arama sürecinizde size yardımcı olan yapay zeka destekli asistanınız. 
+                        Her sorunuza anında cevap alın, en uygun mülkleri keşfedin.
+                    </p>
+                </div>
+                
+                <!-- Chat Interface -->
+                <div class="max-w-3xl mx-auto rounded-3xl shadow-2xl overflow-hidden" style="background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(52, 211, 153, 0.3); position: relative; isolation: isolate;">
+                    <!-- Chat Header -->
+                    <div class="bg-gradient-to-r from-emerald-600 to-green-600 px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                <img src="kaktuslogo.png" alt="Kaktüs" style="height: 44px; width: auto;">
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-lg">Kaktüs</h3>
+                                <p class="text-green-100 text-sm">Çevrimiçi • Her zaman aktif</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kaktüs Destek Uygulaması İframe -->
+                    <div class="relative" style="height: 600px; background: rgba(5, 10, 20, 0.95); overflow: hidden; position: relative; touch-action: none;">
+                        <iframe 
+                            id="aiStudioFrame"
+                            src="http://localhost:5173"
+                            style="width: 100%; height: 100%; border: none; background: #020617; display: block; pointer-events: auto; position: absolute; top: 0; left: 0;"
+                            allow="clipboard-read; clipboard-write"
+                            scrolling="no"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                            title="Kaktüs AI Asistan">
+                        </iframe>
+                        
+                        <!-- Yükleme göstergesi -->
+                        <div id="loadingIndicator" class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-900/20 to-green-900/20 backdrop-blur-sm">
+                            <div class="text-center">
+                                <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-emerald-500 border-t-transparent mb-4"></div>
+                                <p class="text-white text-lg font-semibold">Kaktüs AI yükleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alternatif: Yeni sekmede aç butonu (iframe çalışmazsa) -->
+                    <div class="px-6 py-4 text-center" style="background: rgba(15, 15, 15, 0.9); border-top: 1px solid rgba(52, 211, 153, 0.2);">
+                        <p class="text-gray-400 text-sm mb-3">Chat yüklenmiyorsa:</p>
+                        <button onclick="openAIStudioNewTab()" class="bg-gradient-to-r from-emerald-500 to-green-500 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            Yeni Sekmede Aç
+                        </button>
+                    </div>
+                    
+                    <!-- Eski Demo Chat (Yedek olarak saklanıyor - gizli) -->
+                    <div class="h-96 overflow-y-auto p-6 space-y-4" style="display: none;">
+                        <!-- AI Message -->
+                        <div class="flex items-start space-x-3 chat-message">
+                            <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <img src="kaktuslogo.png" alt="Kaktüs" style="height: 36px; width: auto;">
+                            </div>
+                            <div class="rounded-2xl rounded-tl-none px-4 py-3 max-w-xs shadow" style="background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(52, 211, 153, 0.2);">
+                                <p class="text-white">
+                                    Merhaba! Ben Kaktüs, gayrimenkul asistanınız. Size nasıl yardımcı olabilirim?
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- User Message -->
+                        <div class="flex items-start space-x-3 justify-end chat-message">
+                            <div class="bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-xs shadow">
+                                <p>İstanbul Beşiktaş'ta 3+1 daire arıyorum</p>
+                            </div>
+                            <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user text-gray-600"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Message with suggestions -->
+                        <div class="flex items-start space-x-3 chat-message">
+                            <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <img src="kaktuslogo.png" alt="Kaktüs" style="height: 36px; width: auto;">
+                            </div>
+                            <div class="rounded-2xl rounded-tl-none px-4 py-3 max-w-md shadow" style="background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(52, 211, 153, 0.2);">
+                                <p class="text-white mb-3">
+                                    Harika! Beşiktaş'ta sizin için <strong>12 adet 3+1 daire</strong> buldum. 
+                                    Bütçeniz ne kadar olmalı?
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button class="text-emerald-400 px-3 py-1 rounded-full text-sm transition-colors" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.3); backdrop-filter: blur(5px);" onmouseover="this.style.background='rgba(16, 185, 129, 0.25)'" onmouseout="this.style.background='rgba(16, 185, 129, 0.15)'">
+                                        5-10M
+                                    </button>
+                                    <button class="text-emerald-400 px-3 py-1 rounded-full text-sm transition-colors" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.3); backdrop-filter: blur(5px);" onmouseover="this.style.background='rgba(16, 185, 129, 0.25)'" onmouseout="this.style.background='rgba(16, 185, 129, 0.15)'">
+                                        10-15M
+                                    </button>
+                                    <button class="text-emerald-400 px-3 py-1 rounded-full text-sm transition-colors" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.3); backdrop-filter: blur(5px);" onmouseover="this.style.background='rgba(16, 185, 129, 0.25)'" onmouseout="this.style.background='rgba(16, 185, 129, 0.15)'">
+                                        15M+
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <img src="kaktuslogo.png" alt="Kaktüs" style="height: 36px; width: auto;">
+                            </div>
+                            <div class="rounded-2xl rounded-tl-none px-4 py-3 shadow" style="background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(52, 211, 153, 0.2);">
+                                <div class="typing-indicator flex space-x-1">
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics Section -->
+            <div class="mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-4">
+                    Müşterilerimiz <span class="text-cactus">Bizim İçin</span> Ne Diyor?
+                </h2>
+                <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                    Binlerce müşterimiz Kaktüs AI ile hayallerindeki evi buldu. İşte onların deneyimleri...
+                </p>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <!-- Stat 1 -->
+                    <div class="stat-card rounded-2xl p-8 text-center">
+                        <div class="text-5xl font-black text-emerald-400 mb-2" style="text-shadow: 0 0 20px rgba(52, 211, 153, 0.5);">98%</div>
+                        <p class="text-gray-300 font-semibold">Memnuniyet Oranı</p>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="stat-card rounded-2xl p-8 text-center">
+                        <div class="text-5xl font-black text-emerald-400 mb-2" style="text-shadow: 0 0 20px rgba(52, 211, 153, 0.5);">+10000</div>
+                        <p class="text-gray-300 font-semibold">Aktif Kullanıcı</p>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="stat-card rounded-2xl p-8 text-center">
+                        <div class="text-5xl font-black text-emerald-400 mb-2" style="text-shadow: 0 0 20px rgba(52, 211, 153, 0.5);">&lt;1 Saat</div>
+                        <p class="text-gray-300 font-semibold">Ortalama Yanıt Süresi</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonials -->
+                <h3 class="text-2xl font-bold text-white mb-8 text-center">Bize Güvenenler</h3>
+                
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="carousel-item px-2">
+                            <div class="testimonial-card rounded-2xl p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="Ayşe Yılmaz" class="w-12 h-12 rounded-full" style="border: 2px solid rgba(52, 211, 153, 0.3);">
+                            <div>
+                                <h4 class="font-bold text-white">Ayşe Yılmaz</h4>
+                                <div class="flex text-emerald-400 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            "Kaktüs sayesinde hayalimdeki evi sadece 2 günde buldum! AI asistan gerçekten çok akıllı ve yardımcı. 
+                            Kesinlikle tavsiye ederim."
+                        </p>
+                            </div>
+                        </div>
+                    
+                        <!-- Testimonial 2 -->
+                        <div class="carousel-item px-2">
+                            <div class="testimonial-card rounded-2xl p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Mehmet Demir" class="w-12 h-12 rounded-full" style="border: 2px solid rgba(52, 211, 153, 0.3);">
+                            <div>
+                                <h4 class="font-bold text-white">Mehmet Demir</h4>
+                                <div class="flex text-emerald-400 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            "İnanılmaz bir deneyim! 7/24 destek, anında cevaplar ve kişiselleştirilmiş öneriler. 
+                            Gayrimenkul aramak hiç bu kadar kolay olmamıştı."
+                        </p>
+                            </div>
+                        </div>
+                    
+                        <!-- Testimonial 3 -->
+                        <div class="carousel-item px-2">
+                            <div class="testimonial-card rounded-2xl p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=32" alt="Zeynep Kaya" class="w-12 h-12 rounded-full" style="border: 2px solid rgba(52, 211, 153, 0.3);">
+                            <div>
+                                <h4 class="font-bold text-white">Zeynep Kaya</h4>
+                                <div class="flex text-emerald-400 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            "Profesyonel ve güvenilir. Kaktüs AI benim için en uygun fiyatlı seçenekleri buldu. 
+                            Hem zaman hem de para tasarrufu sağladım."
+                        </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Dots -->
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+                
+                <!-- Review Button -->
+                <div class="text-center mt-12">
+                    <button onclick="window.location.href='iletisim.html'" class="border-2 border-cactus text-cactus px-8 py-3 rounded-xl font-bold text-lg hover:bg-cactus hover:text-black transition-all">
+                        <i class="fas fa-star mr-2"></i>
+                        Siz de Bizi Değerlendirin
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-gold border-opacity-20" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="logo-m">M</span>
+                        <span class="text-gold text-2xl font-bold tracking-wider">METRIA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gayrimenkul sektöründe yapay zeka ile geleceği bugüne taşıyoruz. Lüks, güven ve teknoloji.
+                    </p>
+                </div>
+                
+                <!-- Hizmetler -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="ev.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Bulun</a></li>
+                        <li><a href="yukle.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Yükleyin</a></li>
+                        <li><a href="kaktus.html" class="text-gray-400 hover:text-gold transition-colors">Kaktüs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- İletişim -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-3 text-gold"></i>
+                            <span>+90 (212) 555 0100</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <span>info@metria.com.tr</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gold"></i>
+                            <span>Maslak, İstanbul</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gold border-opacity-20 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Metria. Tüm hakları saklıdır. Yapay zeka destekli gayrimenkul çözümleri.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // İframe yükleme kontrolü
+        window.addEventListener('load', function() {
+            const iframe = document.getElementById('aiStudioFrame');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            
+            if (iframe) {
+                iframe.addEventListener('load', function() {
+                    setTimeout(() => {
+                        loadingIndicator.style.display = 'none';
+                    }, 500);
+                });
+                
+                // 5 saniye sonra hala yüklenemediyse indicator'ı kaldır
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                }, 5000);
+                
+                // İframe tıklamalarında sayfanın kaymasını engelle
+                iframe.addEventListener('click', function(e) {
+                    e.preventDefault();
+                });
+            }
+        });
+        
+        // Sayfanın otomatik scroll olmasını engelle
+        let isChatActive = false;
+        let savedScrollPosition = 0;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatSection = document.getElementById('chatbot');
+            const iframe = document.getElementById('aiStudioFrame');
+            const chatContainer = chatSection ? chatSection.querySelector('.max-w-3xl') : null;
+            
+            // Chat alanına mouse girdiğinde/çıktığında işaretle ve body scroll'unu kilitle
+            if (chatContainer) {
+                chatContainer.addEventListener('mouseenter', function() {
+                    isChatActive = true;
+                    savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                    document.body.style.overflow = 'hidden';
+                    document.body.style.position = 'fixed';
+                    document.body.style.top = `-${savedScrollPosition}px`;
+                    document.body.style.width = '100%';
+                });
+                
+                chatContainer.addEventListener('mouseleave', function() {
+                    isChatActive = false;
+                    document.body.style.overflow = '';
+                    document.body.style.position = '';
+                    document.body.style.top = '';
+                    document.body.style.width = '';
+                    window.scrollTo(0, savedScrollPosition);
+                });
+                
+                // Chat alanında scroll olaylarını engelle
+                chatContainer.addEventListener('wheel', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, { passive: false });
+                
+                chatContainer.addEventListener('touchmove', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, { passive: false });
+                
+                chatContainer.addEventListener('scroll', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, { passive: false });
+            }
+            
+            // İframe yüklendiğinde scroll'u engelle
+            if (iframe) {
+                iframe.onload = function() {
+                    // İframe içeriği değiştiğinde sayfayı sabit tut
+                    if (isChatActive) {
+                        window.scrollTo(0, savedScrollPosition);
+                    }
+                };
+            }
+        })
+        
+        // Yeni sekmede aç
+        function openAIStudioNewTab() {
+            const iframe = document.getElementById('aiStudioFrame');
+            const url = iframe.src;
+            if (url && url !== 'http://localhost:5173') {
+                window.open(url, '_blank');
+            } else {
+                window.open('http://localhost:5173', '_blank');
+            }
+        }
+        
+        // Carousel functionality
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+        
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+        }
+        
+        function updateDots() {
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        }
+        
+        // Auto-slide every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 46, 22, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 46, 22, 0.85)';
+            }
+        });
+        
+        // Simple chat interaction (eski versiyon - artık kullanılmıyor)
+        /*
+        const chatInput = document.querySelector('input[type="text"]');
+        const sendButton = document.querySelector('.fa-paper-plane').closest('button');
+        
+        sendButton.addEventListener('click', () => {
+            if (chatInput.value.trim()) {
+                alert('Mesajınız: ' + chatInput.value + '\n\nKaktüs AI yakında size cevap verecek!');
+                chatInput.value = '';
+            }
+        });
+        
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && chatInput.value.trim()) {
+                sendButton.click();
+            }
+        });
+        */
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            console.log('Giriş:', email);
+            closeLoginModal();
+            showNotification('Giriş Yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Register Modal Functions
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const surname = document.getElementById('registerSurname').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            console.log('Kayıt:', name, surname, email);
+            closeRegisterModal();
+            showNotification('Kayıt yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const notificationModal = document.getElementById('notificationModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+            if (event.target == notificationModal) {
+                closeNotificationModal();
+            }
+        }
+
+        // Notification Modal Functions
+        function showNotification(message) {
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.add('active');
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-6xl text-gold mb-4"></i>
+                <h3 id="notificationMessage" class="text-2xl font-bold text-gold"></h3>
+            </div>
+            <button onclick="closeNotificationModal()" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-cactus">Giriş Yap</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="loginEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="loginPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-cactus text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Giriş Yap
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Hesabınız yok mu? <a href="javascript:void(0)" onclick="openRegisterModal()" class="text-cactus hover:underline">Kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-cactus">Kayıt Ol</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">İsim</label>
+                    <input type="text" id="registerName" required class="modal-input" placeholder="Adınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Soyisim</label>
+                    <input type="text" id="registerSurname" required class="modal-input" placeholder="Soyadınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="registerEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="registerPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-cactus text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Kayıt Ol
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Zaten hesabınız var mı? <a href="javascript:void(0)" onclick="closeRegisterModal(); openLoginModal()" class="text-cactus hover:underline">Giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>

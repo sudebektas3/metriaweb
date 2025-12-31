@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetlerimiz - METRIA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050A14;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+        }
+        
+        .glass-strong {
+            background: rgba(5, 10, 20, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 230, 211, 0.3);
+        }
+        
+        /* Custom Colors */
+        .text-gold {
+            color: #F5E6D3;
+        }
+        
+        .bg-gold {
+            background-color: #F5E6D3;
+        }
+        
+        .border-gold {
+            border-color: #F5E6D3;
+        }
+        
+        .bg-deep-navy {
+            background-color: #050A14;
+        }
+        
+        /* Logo Animation */
+        .logo-m {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #F5E6D3;
+            text-shadow: 0 0 20px rgba(245, 230, 211, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(245, 230, 211, 0.5); }
+            to { text-shadow: 0 0 20px rgba(245, 230, 211, 0.8), 0 0 30px rgba(245, 230, 211, 0.4); }
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #F5E6D3;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(245, 230, 211, 0.5);
+        }
+        
+        .nav-link:hover {
+            color: #F5E6D3;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar Parıltı Efekti */
+        @keyframes navbarSparkle {
+            0%, 100% {
+                box-shadow: 0 2px 20px rgba(245, 230, 211, 0.1);
+            }
+            50% {
+                box-shadow: 0 2px 40px rgba(245, 230, 211, 0.3);
+            }
+        }
+        
+        nav.glass-strong {
+            animation: navbarSparkle 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        nav.glass-strong:hover {
+            background: rgba(5, 10, 20, 0.85);
+            box-shadow: 0 4px 30px rgba(245, 230, 211, 0.4);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: rgba(5, 10, 20, 0.95);
+            border: 2px solid rgba(245, 230, 211, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(245, 230, 211, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(245, 230, 211, 0.2);
+        }
+        
+        /* Step Card Hover */
+        .step-card {
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(245, 230, 211, 0.6);
+            box-shadow: 0 0 30px rgba(245, 230, 211, 0.4), 0 0 60px rgba(245, 230, 211, 0.2);
+        }
+        
+        /* Service Card Hover */
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        /* FAQ Accordion */
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        /* Parıldama ve Hover Efektleri */
+        @keyframes sparkle {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(245, 230, 211, 0.4),
+                            0 0 60px rgba(245, 230, 211, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(245, 230, 211, 0.7),
+                            0 0 100px rgba(245, 230, 211, 0.4);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .feature-image {
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: sparkle 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+        
+        .feature-image::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(245, 230, 211, 0.6),
+                transparent
+            );
+            background-size: 200% 100%;
+            animation: shimmer 4s infinite;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .feature-image:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-image:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 0 60px rgba(245, 230, 211, 0.8),
+                        0 0 120px rgba(245, 230, 211, 0.5),
+                        0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-image img {
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+        
+        .feature-image:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1) contrast(1.1);
+        }
+        
+        /* Falling Keys Animation */
+        .falling-keys-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+        
+        .falling-key {
+            position: absolute;
+            top: -50px;
+            font-size: 16px;
+            color: #F5E6D3;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.8),
+                         0 0 20px rgba(245, 230, 211, 0.6),
+                         0 0 30px rgba(245, 230, 211, 0.4);
+            filter: drop-shadow(0 0 5px rgba(245, 230, 211, 0.9));
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-strong">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="navbar-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="logo.jpg" alt="Metria Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span style="color: white; font-weight: 700; font-size: 1.2rem; font-family: 'Inter', sans-serif;">METRIA</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 ml-auto mr-6">
+                    <a href="index.html" class="nav-link text-white font-medium">Ana Sayfa</a>
+                    <a href="hizmetler.html" class="nav-link text-gold font-medium">Hizmetlerimiz</a>
+                    <a href="yukle.html" class="nav-link text-white font-medium">Evinizi Yükleyin</a>
+                    <a href="ev.html" class="nav-link text-white font-medium">Evinizi Bulun</a>
+                    <a href="kaktus.html" class="nav-link text-white font-medium">Kaktüs</a>
+                    <a href="iletisim.html" class="nav-link text-white font-medium">İletişim</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button onclick="openLoginModal()" class="border-2 border-gold text-gold px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-black transition-all duration-300">
+                    Giriş Yap
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center pt-24 pb-12 px-6" style="background: linear-gradient(to bottom, rgba(5, 10, 20, 0.5) 0%, rgba(5, 10, 20, 0.8) 100%); overflow: hidden;">
+        <!-- Falling Keys Container -->
+        <div class="falling-keys-container" id="fallingKeysContainer"></div>
+        
+        <div class="container mx-auto max-w-6xl text-center">
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
+                Evinizi <span class="text-gold">Yapay Zeka</span> ile<br>Yeniden Keşfedin
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Gelişmiş AI teknolojilerimiz ile gayrimenkul deneyiminizi bir üst seviyeye çıkarıyoruz
+            </p>
+            <a href="#wall-color-changer" class="bg-gold text-black px-10 py-4 rounded-xl font-bold text-lg hover:bg-opacity-90 transition-all shadow-lg inline-block">
+                Hemen Başla
+            </a>
+        </div>
+    </section>
+    
+    <!-- 4 Adımlık Süreç -->
+    <section id="services" class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Step 1 -->
+                <div class="glass step-card p-8 rounded-2xl text-center">
+                    <i class="fas fa-paint-roller text-6xl text-gold mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">Duvar Rengini Değiştir</h3>
+                    <p class="text-gray-400 text-sm">
+                        AI destekli görselleştirme ile duvar renklerini sanal olarak deneyin
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="glass step-card p-8 rounded-2xl text-center">
+                    <i class="fas fa-couch text-6xl text-gold mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">Mobilyalarını Yerleştir</h3>
+                    <p class="text-gray-400 text-sm">
+                        3D simülasyonla mobilyalarınızı sanal ortamda yerleştirin
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="glass step-card p-8 rounded-2xl text-center">
+                    <i class="fas fa-vr-cardboard text-6xl text-gold mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">VR Tur</h3>
+                    <p class="text-gray-400 text-sm">
+                        VR teknolojisi ile evinizi 360° sanal ortamda keşfedin
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Smart Hedef Pazarı Analizi -->
+    <section id="wall-color-changer" class="py-20 px-6" style="background: linear-gradient(to bottom, rgba(5, 10, 20, 1) 0%, rgba(5, 10, 20, 0.8) 100%);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+                        <span class="text-gold">Duvar Rengini</span><br>Değiştir
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Yapay zeka destekli görselleştirme teknolojimiz ile evinizin duvarlarını farklı renklerle sanal olarak boyayın. Gerçek zamanlı önizleme ile hangi rengin evinize en uygun olduğuna karar verin.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">AI ile otomatik renk önerileri</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">Gerçek zamanlı duvar rengi simülasyonu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">Profesyonel renk paleti önerileri</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Right Image -->
+                <div class="glass-strong feature-image p-8 rounded-3xl">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600" 
+                         alt="Wall Painting" 
+                         class="w-full h-auto rounded-2xl">
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Müşteriden Kiralama Analizi -->
+    <section class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Image -->
+                <div class="glass-strong feature-image p-8 rounded-3xl order-2 lg:order-1">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" 
+                         alt="Room Planning" 
+                         class="w-full h-auto rounded-2xl">
+                </div>
+                
+                <!-- Right Content -->
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+                        <span class="text-gold">Mobilyalarını Yerleştir,</span><br>Alan Yarat
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Yapay zeka destekli oda planlama aracımız ile mobilyalarınızı sanal ortamda yerleştirin. Ölçülerinize göre en uygun düzenlemeyi keşfedin ve alanınızı maksimum verimlilikle kullanın.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-couch text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">3D mobilya yerleştirme simülasyonu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-ruler-combined text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">Otomatik alan optimizasyonu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-palette text-gold mr-3 mt-1 text-xl"></i>
+                            <span class="text-gray-300">Renk ve stil uyum önerileri</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- VR Tour -->
+    <section class="py-20 px-6" style="background: linear-gradient(to bottom, rgba(5, 10, 20, 0.8) 0%, rgba(5, 10, 20, 1) 100%);">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-6 text-white">
+                VR Tour ile <span class="text-gold">Evleri Deneyimle</span>
+            </h2>
+            <p class="text-center text-gray-400 mb-12 max-w-3xl mx-auto text-lg">
+                360 derece sanal gerçeklik teknolojisi ile evinizi yerinde görmeden keşfedin. 
+                Gerçek gibi bir deneyim için VR gözlüklerinizi takın.
+            </p>
+            
+            <div class="glass-strong feature-image rounded-3xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                    
+                    <!-- VR Image -->
+                    <div class="relative h-[400px] lg:h-[600px] bg-gradient-to-br from-cyan-500 to-blue-500">
+                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=600" 
+                             alt="VR Experience" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-20 h-20 bg-gold rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-3xl text-black ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- VR Content -->
+                    <div class="p-12 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold text-white mb-6">
+                            Sanal Gerçeklik ile<br>Evinizde Gibi Hissedin
+                        </h3>
+                        <p class="text-gray-300 mb-8 leading-relaxed">
+                            Modern VR teknolojimiz sayesinde, evinizin her köşesini sanki oradaymışsınız 
+                            gibi gezin. Detaylı inceleme yapın, mobilyaları değiştirin, dekorasyonu 
+                            planlayın - hepsi sanal ortamda!
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-cube text-gold text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">360° Görünüm</h4>
+                                    <p class="text-gray-400 text-sm">Tüm açılardan detaylı inceleme</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-magic text-gold text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Sanal Dekorasyon</h4>
+                                    <p class="text-gray-400 text-sm">Mobilya ve renk değişimi simülasyonu</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-mobile-alt text-gold text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Mobil Uyumlu</h4>
+                                    <p class="text-gray-400 text-sm">Telefon veya VR gözlük ile erişim</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-gold border-opacity-20" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="logo-m">M</span>
+                        <span class="text-gold text-2xl font-bold tracking-wider">METRIA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gayrimenkul sektöründe yapay zeka ile geleceği bugüne taşıyoruz. Lüks, güven ve teknoloji.
+                    </p>
+                </div>
+                
+                <!-- Hizmetler -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="ev.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Bulun</a></li>
+                        <li><a href="yukle.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Yükleyin</a></li>
+                        <li><a href="kaktus.html" class="text-gray-400 hover:text-gold transition-colors">Kaktüs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- İletişim -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-3 text-gold"></i>
+                            <span>+90 (212) 555 0100</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <span>info@metria.com.tr</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gold"></i>
+                            <span>Maslak, İstanbul</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gold border-opacity-20 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Metria. Tüm hakları saklıdır. Yapay zeka destekli gayrimenkul çözümleri.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // FAQ Toggle Function
+        function toggleFAQ(element) {
+            // Close all other FAQs
+            const allFAQs = document.querySelectorAll('.faq-item');
+            allFAQs.forEach(faq => {
+                if (faq !== element && faq.classList.contains('active')) {
+                    faq.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            element.classList.toggle('active');
+        }
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 10, 20, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 10, 20, 0.75)';
+            }
+        });
+        
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            console.log('Giriş:', email);
+            closeLoginModal();
+            showNotification('Giriş Yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Register Modal Functions
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const surname = document.getElementById('registerSurname').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            console.log('Kayıt:', name, surname, email);
+            closeRegisterModal();
+            showNotification('Kayıt yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const notificationModal = document.getElementById('notificationModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+            if (event.target == notificationModal) {
+                closeNotificationModal();
+            }
+        }
+        
+        // Notification Modal Functions
+        function showNotification(message) {
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.add('active');
+        }
+        
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('active');
+        }
+        
+        // Falling Keys Animation
+        function createFallingKey() {
+            const container = document.getElementById('fallingKeysContainer');
+            const key = document.createElement('div');
+            key.className = 'falling-key';
+            key.innerHTML = '<i class="fas fa-key"></i>';
+            
+            // Random horizontal position
+            key.style.left = Math.random() * 100 + '%';
+            
+            // Random animation duration (slower keys fall longer)
+            const duration = 8 + Math.random() * 5;
+            key.style.animationDuration = duration + 's';
+            
+            // Random size variation
+            const size = 12 + Math.random() * 12;
+            key.style.fontSize = size + 'px';
+            
+            // Random delay
+            key.style.animationDelay = Math.random() * 2 + 's';
+            
+            container.appendChild(key);
+            
+            // Remove key after animation completes
+            setTimeout(() => {
+                key.remove();
+            }, (duration + 2) * 1000);
+        }
+        
+        // Create keys periodically
+        setInterval(createFallingKey, 400);
+        
+        // Create initial batch of keys
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createFallingKey, i * 300);
+        }
+    </script>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Giriş Yap</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="loginEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="loginPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Giriş Yap
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Hesabınız yok mu? <a href="#" onclick="openRegisterModal(); return false;" class="text-gold hover:underline">Kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Kayıt Ol</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">İsim</label>
+                    <input type="text" id="registerName" required class="modal-input" placeholder="Adınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Soyisim</label>
+                    <input type="text" id="registerSurname" required class="modal-input" placeholder="Soyadınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="registerEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="registerPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Kayıt Ol
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Zaten hesabınız var mı? <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" class="text-gold hover:underline">Giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-6xl text-gold mb-4"></i>
+                <h3 id="notificationMessage" class="text-2xl font-bold text-gold"></h3>
+            </div>
+            <button onclick="closeNotificationModal()" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+    
+</body>
+</html>

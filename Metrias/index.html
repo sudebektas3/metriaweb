@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METRIA - Gayrimenkulün Geleceği</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050A14;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+        }
+        
+        .glass-strong {
+            background: rgba(5, 10, 20, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 230, 211, 0.3);
+        }
+        
+        /* Custom Colors */
+        .text-gold {
+            color: #F5E6D3;
+        }
+        
+        .bg-gold {
+            background-color: #F5E6D3;
+        }
+        
+        .border-gold {
+            border-color: #F5E6D3;
+        }
+        
+        .bg-deep-navy {
+            background-color: #050A14;
+        }
+        
+        /* Video Overlay */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Typewriter Effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #F5E6D3;
+            white-space: nowrap;
+            animation: blink-caret 0.75s step-end infinite;
+            display: inline-block;
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #F5E6D3; }
+        }
+        
+        /* Ticker Animation */
+        .ticker {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(245, 230, 211, 0.1);
+            border-top: 1px solid rgba(245, 230, 211, 0.3);
+            border-bottom: 1px solid rgba(245, 230, 211, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .ticker-content {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .ticker-item {
+            padding: 0 4rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            color: #F5E6D3;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Button Hover Effects */
+        .btn-gold {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(245, 230, 211, 0.3);
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(245, 230, 211, 0.6);
+        }
+        
+        .btn-glass {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glass:hover {
+            background: rgba(245, 230, 211, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* Logo Animation */
+        .logo-m {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #F5E6D3;
+            text-shadow: 0 0 20px rgba(245, 230, 211, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(245, 230, 211, 0.5); }
+            to { text-shadow: 0 0 20px rgba(245, 230, 211, 0.8), 0 0 30px rgba(245, 230, 211, 0.4); }
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #F5E6D3;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(245, 230, 211, 0.5);
+        }
+        
+        .nav-link:hover {
+            color: #F5E6D3;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar Parıltı Efekti */
+        @keyframes navbarSparkle {
+            0%, 100% {
+                box-shadow: 0 2px 20px rgba(245, 230, 211, 0.1);
+            }
+            50% {
+                box-shadow: 0 2px 40px rgba(245, 230, 211, 0.3);
+            }
+        }
+        
+        nav.glass-strong {
+            animation: navbarSparkle 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        nav.glass-strong:hover {
+            background: rgba(5, 10, 20, 0.85);
+            box-shadow: 0 4px 30px rgba(245, 230, 211, 0.4);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: rgba(5, 10, 20, 0.95);
+            border: 2px solid rgba(245, 230, 211, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(245, 230, 211, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(245, 230, 211, 0.2);
+        }
+        
+        /* Card Hover Effects */
+        .glass-strong,
+        .glass {
+            transition: all 0.4s ease;
+        }
+        
+        .glass-strong:hover,
+        .glass:hover {
+            border-color: rgba(245, 230, 211, 0.6);
+            box-shadow: 0 0 30px rgba(245, 230, 211, 0.4), 0 0 60px rgba(245, 230, 211, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        /* Hero Title Animation */
+        .hero-title {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Video Background */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-strong">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="navbar-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="logo.jpg" alt="Metria Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span style="color: white; font-weight: 700; font-size: 1.2rem; font-family: 'Inter', sans-serif;">METRIA</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 ml-auto mr-6">
+                    <a href="index.html" class="nav-link text-gold font-medium">Ana Sayfa</a>
+                    <a href="hizmetler.html" class="nav-link text-white font-medium">Hizmetlerimiz</a>
+                    <a href="yukle.html" class="nav-link text-white font-medium">Evinizi Yükleyin</a>
+                    <a href="ev.html" class="nav-link text-white font-medium">Evinizi Bulun</a>
+                    <a href="kaktus.html" class="nav-link text-white font-medium">Kaktüs</a>
+                    <a href="iletisim.html" class="nav-link text-white font-medium">İletişim</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button onclick="openLoginModal()" class="border-2 border-gold text-gold px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-black transition-all duration-300">
+                    Giriş Yap
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col justify-center items-center overflow-hidden">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="hero.mp4" type="video/mp4">
+            Tarayıcınız video etiketini desteklemiyor.
+        </video>
+        
+        <!-- Video Overlay -->
+        <div class="video-overlay"></div>
+        
+        <!-- Hero Content -->
+        <div class="hero-content text-center px-6 max-w-6xl">
+            <!-- Main Title -->
+            <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                Anahtar Elinizde Konfor Evinizde
+            </h1>
+            
+            <!-- Typewriter Subtitle -->
+            <div class="mb-12 min-h-[3rem] flex justify-center items-center">
+                <p class="typewriter text-xl md:text-2xl text-gray-300 font-light" id="typewriter"></p>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center mb-16">
+                <!-- Find Home Button -->
+                <a href="ev.html" class="btn-gold bg-gold text-black px-10 py-5 rounded-xl font-bold text-lg flex items-center space-x-3 w-full md:w-auto">
+                    <i class="fas fa-search text-xl"></i>
+                    <span>Evinizi Bulun</span>
+                </a>
+                
+                <!-- Upload Home Button -->
+                <a href="yukle.html" class="btn-glass glass border-2 border-gold text-gold px-10 py-5 rounded-xl font-bold text-lg flex items-center space-x-3 w-full md:w-auto">
+                    <i class="fas fa-home text-xl"></i>
+                    <span>Evinizi Yükleyin</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Ticker at Bottom -->
+        <div class="ticker absolute bottom-0 left-0 w-full">
+            <div class="ticker-content">
+                <span class="ticker-item">📈 Piyasa Trendi: %4.2 Yükselişte</span>
+                <span class="ticker-item">👥 Aktif Alıcılar: 12,402</span>
+                <span class="ticker-item">🤖 Metria AI Doğruluk: %98</span>
+                <span class="ticker-item">🏆 Başarılı İşlemler: 8,547</span>
+                <span class="ticker-item">⚡ Anlık Değerleme Hızı: 2.3sn</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-item">📈 Piyasa Trendi: %4.2 Yükselişte</span>
+                <span class="ticker-item">👥 Aktif Alıcılar: 12,402</span>
+                <span class="ticker-item">🤖 Metria AI Doğruluk: %98</span>
+                <span class="ticker-item">🏆 Başarılı İşlemler: 8,547</span>
+                <span class="ticker-item">⚡ Anlık Değerleme Hızı: 2.3sn</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Vizyon & Misyon Section -->
+    <section class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Vizyon -->
+                <div class="glass-strong p-12 rounded-3xl border-2 border-gold border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-eye text-3xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gold">Vizyonumuz</h3>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Gayrimenkul deneyimini dijital çağa taşıyan öncü platform olmak. Yapay zekâ destekli çözümlerle, kullanıcıların uzaktan ev seçme sürecini kolaylaştıran, güven veren ve etkileşimli bir deneyim sunarak sektörde yeni bir standart belirlemeyi hedefliyoruz.
+                    </p>
+                </div>
+                
+                <!-- Misyon -->
+                <div class="glass-strong p-12 rounded-3xl border-2 border-gold border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-rocket text-3xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gold">Misyonumuz</h3>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Kullanıcıların ev bulma yolculuğunu sezgisel, şeffaf ve destekleyici hale getirmek. Gelişmiş teknolojilerle; "Bu koltuk buraya sığar mı?", "Bu duvar rengi nasıl görünür?" gibi karar anlarında rehberlik eden, uzaktan ev tutmayı gerçek zamanlı ve kişiselleştirilmiş bir deneyime dönüştüren çözümler geliştiriyoruz.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Nasıl Çalışır Section -->
+    <section class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-white">Nasıl Çalışır</h2>
+            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                Yapay zeka destekli süreçlerimiz ile gayrimenkul deneyiminizi kolaylaştırıyoruz
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-4">🏠</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-2">01</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">İhtiyaçlarınızı Belirtin</h3>
+                    <p class="text-gray-700 text-sm">
+                        Bütçenizi, konum tercihlerinizi ve evinizde olmasını istediğiniz özellikleri belirleyin.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-2">02</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Yapay Zeka Destekli Eşleşme</h3>
+                    <p class="text-gray-700 text-sm">
+                        Yapay zekamız size en uygun mülkleri analiz ederek akıllı öneriler sunar.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-2">03</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Sanal Turlar</h3>
+                    <p class="text-gray-700 text-sm">
+                        360° sanal turlar ve VR teknolojisiyle evinizi uzaktan keşfedin ve deneyimleyin.
+                    </p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-4">✅</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-2">04</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Güvenli Çevrimiçi Rezarvasyon</h3>
+                    <p class="text-gray-700 text-sm">
+                        Beğendiğiniz evi online olarak güvenle rezerve edin ve sözleşme sürecinizi başlatın.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section (Mülkiyetimiz & Kiralıyorumuz) -->
+    <section class="py-20 px-6" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Mülkiyetimiz -->
+                <div class="glass-strong p-10 rounded-3xl">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-home text-4xl text-gold mr-4"></i>
+                        <h3 class="text-3xl font-bold text-white">Evinizi Yükleyenlere</h3>
+                    </div>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Evinizi platformumuza yüklediğinizde, yapay zeka destekli teknolojimiz sayesinde en hızlı ve en karlı şekilde satış veya kiralama fırsatı yakalarsınız.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Yapay zeka ile otomatik mülk değerlemesi</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">360° sanal tur hizmeti ile maksimum görünürlük</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Hedef kitleye özel akıllı pazarlama</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Komisyonsuz listeleme ve dijital sözleşme imkanı</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Kiralıyorumuz -->
+                <div class="glass-strong p-10 rounded-3xl">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-search-location text-4xl text-gold mr-4"></i>
+                        <h3 class="text-3xl font-bold text-white">Ev bulmak isteyenlere</h3>
+                    </div>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Hayalinizdeki evi bulmak artık çok daha kolay. Yapay zeka destekli eşleştirme sistemi ve sanal turlarla, uzaktan evinizi keşfedin ve güvenle rezerve edin.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Yapay zeka tabanlı kişiselleştirilmiş öneriler</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">VR teknolojisi ile sanal ev turu deneyimi</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Mobilya uyumu ve dekorasyon simülasyonu</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-gold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Online güvenli rezervasyon ve ödeme sistemi</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-white">Üyelik Planlarımız</h2>
+            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                Size en uygun planı seçin ve gayrimenkul yolculuğunuza hemen başlayın
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6 row-gap-8 mb-20">
+                
+                <!-- Freemium Plan -->
+                <div class="glass rounded-2xl overflow-hidden transform hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-gold w-full lg:w-[calc(33.33%-1.5rem)] min-w-[280px] max-w-[340px]">
+                    <div class="p-6">
+                        <div class="text-center mb-5">
+                            <div class="inline-block p-3 rounded-full bg-gold/20 mb-3">
+                                <i class="fas fa-home text-2xl text-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Freemium</h3>
+                            <p class="text-gray-400 text-xs">Başlangıç için ideal</p>
+                        </div>
+                        
+                        <div class="text-center mb-5">
+                            <span class="text-3xl font-bold text-white">₺0</span>
+                            <span class="text-gray-400 text-sm">/ay</span>
+                        </div>
+                        
+                        <ul class="space-y-2.5 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Temel ilan görüntüleme</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">5 favori ilan ekleme</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Temel arama filtreleri</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">E-posta bildirimleri</span>
+                            </li>
+                            <li class="flex items-start opacity-50">
+                                <i class="fas fa-times text-gray-500 mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-500 text-sm">AI önerileri</span>
+                            </li>
+                            <li class="flex items-start opacity-50">
+                                <i class="fas fa-times text-gray-500 mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-500 text-sm">VR tur erişimi</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="iletisim.html" class="block w-full bg-gold hover:bg-opacity-90 text-black py-2.5 rounded-lg font-bold transition-all text-sm text-center">
+                            Ücretsiz Başla
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="glass-strong rounded-2xl overflow-visible transform scale-[1.02] shadow-2xl border-2 border-gold relative mt-6 w-full lg:w-[calc(33.33%-1.5rem)] min-w-[280px] max-w-[340px]">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gold text-black px-5 py-1.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
+                            En Popüler
+                        </span>
+                    </div>
+                    
+                    <div class="p-6 pt-10">
+                        <div class="text-center mb-5">
+                            <div class="inline-block p-3 rounded-full bg-gold/20 mb-3">
+                                <i class="fas fa-star text-2xl text-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gold mb-1">Pro</h3>
+                            <p class="text-gray-400 text-xs">Profesyoneller için</p>
+                        </div>
+                        
+                        <div class="text-center mb-5">
+                            <span class="text-3xl font-bold text-white">₺1.490</span>
+                            <span class="text-gray-400 text-sm">/ay</span>
+                        </div>
+                        
+                        <ul class="space-y-2.5 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Tüm Freemium özellikler</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Sınırsız favori ilan</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">AI destekli ilan önerileri</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">VR tur erişimi (10/ay)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Öncelikli destek</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Piyasa analiz raporları</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="iletisim.html" class="block w-full bg-gold hover:bg-opacity-90 text-black py-2.5 rounded-lg font-bold transition-all shadow-lg text-sm text-center">
+                            Pro'ya Geç
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Ultra Plan -->
+                <div class="glass rounded-2xl overflow-hidden transform hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-gold w-full lg:w-[calc(33.33%-1.5rem)] min-w-[280px] max-w-[340px]">
+                    <div class="p-6">
+                        <div class="text-center mb-5">
+                            <div class="inline-block p-3 rounded-full bg-gold/20 mb-3">
+                                <i class="fas fa-crown text-2xl text-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Ultra</h3>
+                            <p class="text-gray-400 text-xs">Sınırsız deneyim</p>
+                        </div>
+                        
+                        <div class="text-center mb-5">
+                            <span class="text-3xl font-bold text-white">₺3.100</span>
+                            <span class="text-gray-400 text-sm">/ay</span>
+                        </div>
+                        
+                        <ul class="space-y-2.5 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Tüm Pro özellikler</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Sınırsız VR tur erişimi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Kişisel gayrimenkul danışmanı</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Özel etkinliklere davet</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">7/24 öncelikli destek</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Detaylı yatırım analizleri</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="iletisim.html" class="block w-full bg-gold hover:bg-opacity-90 text-black py-2.5 rounded-lg font-bold transition-all shadow-lg text-sm text-center">
+                            Ultra'ya Geç
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- KOBİ Plan -->
+                <div class="glass rounded-2xl overflow-hidden transform hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-gold w-full lg:w-[calc(33.33%-1.5rem)] min-w-[280px] max-w-[340px]">
+                    <div class="p-6">
+                        <div class="text-center mb-5">
+                            <div class="inline-block p-3 rounded-full bg-gold/30 mb-3">
+                                <i class="fas fa-briefcase text-2xl text-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">KOBİ</h3>
+                            <p class="text-gray-400 text-xs">Büyüyen İşletmeler İçin</p>
+                        </div>
+                        
+                        <div class="text-center mb-5">
+                            <span class="text-2xl font-bold text-gold">Özel Fiyat</span>
+                            <p class="text-gray-400 text-xs mt-1">İhtiyaca Göre</p>
+                        </div>
+                        
+                        <ul class="space-y-2.5 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">10 Kullanıcı</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Gelişmiş Raporlama</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Bölge Analizi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Öncelikli Destek</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="iletisim.html" class="block w-full bg-gold hover:bg-opacity-90 text-black py-2.5 rounded-lg font-bold transition-all shadow-lg text-sm text-center">
+                            İletişime Geç
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kurumsal Plan -->
+                <div class="glass rounded-2xl overflow-hidden transform hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-gold w-full lg:w-[calc(33.33%-1.5rem)] min-w-[280px] max-w-[340px]">
+                    <div class="p-6">
+                        <div class="text-center mb-5">
+                            <div class="inline-block p-3 rounded-full bg-gold/30 mb-3">
+                                <i class="fas fa-building text-2xl text-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Kurumsal</h3>
+                            <p class="text-gray-400 text-xs">Şirketler için özel</p>
+                        </div>
+                        
+                        <div class="text-center mb-5">
+                            <span class="text-2xl font-bold text-gold">Özel Fiyat</span>
+                            <p class="text-gray-400 text-xs mt-1">İhtiyaçlarınıza göre</p>
+                        </div>
+                        
+                        <ul class="space-y-2.5 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Tüm Ultra özellikler</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Çoklu kullanıcı hesapları</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">API entegrasyonu</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Toplu ilan yönetimi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">White-label çözümler</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Özel hesap yöneticisi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">SLA garantisi & öncelik</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-gold mr-2 mt-0.5 text-sm"></i>
+                                <span class="text-gray-300 text-sm">Özelleştirilebilir raporlama</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="iletisim.html" class="block w-full bg-gold hover:bg-opacity-90 text-black py-2.5 rounded-lg font-bold transition-all shadow-lg text-sm text-center">
+                            İletişime Geç
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Öne Çıkan Konutlar Section -->
+    <section class="py-20 px-6 bg-deep-navy">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-white">Öne Çıkan Konutlar</h2>
+            <p class="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                AI ile seçilmiş, sizin için en uygun lüks gayrimenkul fırsatları
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Property Card 1 -->
+                <div class="glass rounded-2xl overflow-hidden group cursor-pointer transform hover:scale-105 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400" 
+                             alt="Modern Villa" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-gold text-black px-3 py-1 rounded-full text-sm font-bold">
+                            Premium
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-white mb-2">Modern Şehir Villası</h4>
+                        <p class="text-gray-400 text-sm mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gold"></i>
+                            İstanbul, Beşiktaş
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gold text-2xl font-bold">₺12.5M</span>
+                            <div class="flex gap-3 text-sm text-gray-400">
+                                <span><i class="fas fa-bed mr-1"></i>4</span>
+                                <span><i class="fas fa-bath mr-1"></i>3</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gold text-black py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                            İncele
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 2 -->
+                <div class="glass rounded-2xl overflow-hidden group cursor-pointer transform hover:scale-105 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400" 
+                             alt="Penthouse" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-gold text-black px-3 py-1 rounded-full text-sm font-bold">
+                            Yeni
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-white mb-2">Deniz Manzaralı Daire</h4>
+                        <p class="text-gray-400 text-sm mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gold"></i>
+                            İzmir, Çeşme
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gold text-2xl font-bold">₺8.2M</span>
+                            <div class="flex gap-3 text-sm text-gray-400">
+                                <span><i class="fas fa-bed mr-1"></i>3</span>
+                                <span><i class="fas fa-bath mr-1"></i>2</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gold text-black py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                            İncele
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 3 -->
+                <div class="glass rounded-2xl overflow-hidden group cursor-pointer transform hover:scale-105 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400" 
+                             alt="Luxury Apartment" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-gold text-black px-3 py-1 rounded-full text-sm font-bold">
+                            Trend
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-white mb-2">Lüks Rezidans</h4>
+                        <p class="text-gray-400 text-sm mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gold"></i>
+                            Ankara, Çankaya
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gold text-2xl font-bold">₺6.8M</span>
+                            <div class="flex gap-3 text-sm text-gray-400">
+                                <span><i class="fas fa-bed mr-1"></i>3</span>
+                                <span><i class="fas fa-bath mr-1"></i>2</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gold text-black py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                            İncele
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 4 -->
+                <div class="glass rounded-2xl overflow-hidden group cursor-pointer transform hover:scale-105 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400" 
+                             alt="Modern House" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-gold text-black px-3 py-1 rounded-full text-sm font-bold">
+                            Hot
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-white mb-2">Göl Kenarı Köşk</h4>
+                        <p class="text-gray-400 text-sm mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gold"></i>
+                            Bursa, Mudanya
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gold text-2xl font-bold">₺15.9M</span>
+                            <div class="flex gap-3 text-sm text-gray-400">
+                                <span><i class="fas fa-bed mr-1"></i>5</span>
+                                <span><i class="fas fa-bath mr-1"></i>4</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gold text-black py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                            İncele
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-gold border-opacity-20" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="logo-m">M</span>
+                        <span class="text-gold text-2xl font-bold tracking-wider">METRIA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gayrimenkul sektöründe yapay zeka ile geleceği bugüne taşıyoruz. Lüks, güven ve teknoloji.
+                    </p>
+                </div>
+                
+                <!-- Hizmetler -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="ev.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Bulun</a></li>
+                        <li><a href="yukle.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Yükleyin</a></li>
+                        <li><a href="kaktus.html" class="text-gray-400 hover:text-gold transition-colors">Kaktüs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- İletişim -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-3 text-gold"></i>
+                            <span>+90 (212) 555 0100</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <span>info@metria.com.tr</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gold"></i>
+                            <span>Maslak, İstanbul</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gold border-opacity-20 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Metria. Tüm hakları saklıdır. Yapay zeka destekli gayrimenkul çözümleri.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Typewriter Effect
+        const text = "Zeka ile Güçlendirildi. Lüks ile Tanımlandı.";
+        const typewriterElement = document.getElementById('typewriter');
+        let charIndex = 0;
+        
+        function typeWriter() {
+            if (charIndex < text.length) {
+                typewriterElement.textContent += text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 80);
+            } else {
+                // Keep the cursor blinking after text is complete
+                setTimeout(() => {
+                    typewriterElement.classList.add('typewriter');
+                }, 500);
+            }
+        }
+        
+        // Start typewriter effect after page load
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000);
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 10, 20, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 10, 20, 0.75)';
+            }
+        });
+        
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Burada giriş işlemi yapılabilir
+            console.log('Giriş:', email);
+            closeLoginModal();
+            showNotification('Giriş Yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Register Modal Functions
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const surname = document.getElementById('registerSurname').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            console.log('Kayıt:', name, surname, email);
+            alert('Kayıt yapılmıştır. Teşekkür ederiz.');
+            closeRegisterModal();
+        }
+        
+        // Modal dışına tıklayınca kapat
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const notificationModal = document.getElementById('notificationModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+            if (event.target == notificationModal) {
+                closeNotificationModal();
+            }
+        }
+        
+        // Notification Modal Functions
+        function showNotification(message) {
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.add('active');
+        }
+        
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Giriş Yap</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="loginEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="loginPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Giriş Yap
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Hesabınız yok mu? <a href="#" onclick="openRegisterModal(); return false;" class="text-gold hover:underline">Kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Kayıt Ol</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">İsim</label>
+                    <input type="text" id="registerName" required class="modal-input" placeholder="Adınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Soyisim</label>
+                    <input type="text" id="registerSurname" required class="modal-input" placeholder="Soyadınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="registerEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="registerPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Kayıt Ol
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Zaten hesabınız var mı? <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" class="text-gold hover:underline">Giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-6xl text-gold mb-4"></i>
+                <h3 id="notificationMessage" class="text-2xl font-bold text-gold"></h3>
+            </div>
+            <button onclick="closeNotificationModal()" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+    
+</body>
+</html>

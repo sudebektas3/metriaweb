@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evinizi Bulun - METRIA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050A14;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+        }
+        
+        .glass-strong {
+            background: rgba(5, 10, 20, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 230, 211, 0.3);
+        }
+        
+        /* Custom Colors */
+        .text-gold {
+            color: #F5E6D3;
+        }
+        
+        .bg-gold {
+            background-color: #F5E6D3;
+        }
+        
+        .border-gold {
+            border-color: #F5E6D3;
+        }
+        
+        .bg-deep-navy {
+            background-color: #050A14;
+        }
+        
+        /* Logo Animation */
+        .logo-m {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #F5E6D3;
+            text-shadow: 0 0 20px rgba(245, 230, 211, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(245, 230, 211, 0.5); }
+            to { text-shadow: 0 0 20px rgba(245, 230, 211, 0.8), 0 0 30px rgba(245, 230, 211, 0.4); }
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #F5E6D3;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(245, 230, 211, 0.5);
+        }
+        
+        .nav-link:hover {
+            color: #F5E6D3;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar Parıltı Efekti */
+        @keyframes navbarSparkle {
+            0%, 100% {
+                box-shadow: 0 2px 20px rgba(245, 230, 211, 0.1);
+            }
+            50% {
+                box-shadow: 0 2px 40px rgba(245, 230, 211, 0.3);
+            }
+        }
+        
+        nav.glass-strong {
+            animation: navbarSparkle 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        nav.glass-strong:hover {
+            background: rgba(5, 10, 20, 0.85);
+            box-shadow: 0 4px 30px rgba(245, 230, 211, 0.4);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: rgba(5, 10, 20, 0.95);
+            border: 2px solid rgba(245, 230, 211, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(245, 230, 211, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(245, 230, 211, 0.2);
+        }
+        
+        /* Photo Upload Area */
+        .upload-area {
+            border: 2px dashed rgba(245, 230, 211, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #F5E6D3;
+        }
+        
+        .upload-area:hover {
+            border-color: #F5E6D3;
+            background: #F5E6D3;
+            opacity: 0.95;
+        }
+        
+        .upload-area.dragover {
+            border-color: #F5E6D3;
+            background: rgba(245, 230, 211, 0.12);
+        }
+        
+        /* Custom Input Styles */
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Room Card */
+        .room-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(245, 230, 211, 0.08), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(245, 230, 211, 0.2);
+        }
+        
+        .room-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Add Room Button */
+        .add-room-btn {
+            border: 2px dashed rgba(245, 230, 211, 0.4);
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(245, 230, 211, 0.05), rgba(212, 175, 55, 0.03));
+        }
+        
+        .add-room-btn:hover {
+            border-color: #F5E6D3;
+            background: rgba(245, 230, 211, 0.08);
+        }
+
+        /* Falling Stars Animation */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #F5E6D3;
+            border-radius: 50%;
+            animation: fall linear infinite;
+            box-shadow: 0 0 6px rgba(245, 230, 211, 0.8), 0 0 12px rgba(245, 230, 211, 0.4);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .star.small {
+            width: 2px;
+            height: 2px;
+        }
+
+        .star.medium {
+            width: 3px;
+            height: 3px;
+        }
+
+        .star.large {
+            width: 4px;
+            height: 4px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Falling Stars Background -->
+    <div class="stars-container" id="starsContainer"></div>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-strong">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="navbar-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="logo.jpg" alt="Metria Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span style="color: white; font-weight: 700; font-size: 1.2rem; font-family: 'Inter', sans-serif;">METRIA</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 ml-auto mr-6">
+                    <a href="index.html" class="nav-link text-white font-medium">Ana Sayfa</a>
+                    <a href="hizmetler.html" class="nav-link text-white font-medium">Hizmetlerimiz</a>
+                    <a href="yukle.html" class="nav-link text-white font-medium">Evinizi Yükleyin</a>
+                    <a href="ev.html" class="nav-link text-gold font-medium">Evinizi Bulun</a>
+                    <a href="kaktus.html" class="nav-link text-white font-medium">Kaktüs</a>
+                    <a href="iletisim.html" class="nav-link text-white font-medium">İletişim</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button onclick="openLoginModal()" class="border-2 border-gold text-gold px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-black transition-all duration-300">
+                    Giriş Yap
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <section class="pt-32 pb-20 px-6 min-h-screen" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-6xl">
+            
+            <!-- Page Title -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">
+                    Hayalinizdeki Evi Bulun
+                </h1>
+                <p class="text-gray-400 text-lg">
+                    AI destekli arama ile size en uygun kiralık ve satılık evleri keşfedin
+                </p>
+            </div>
+            
+            <!-- Search Filters -->
+            <div class="glass-strong rounded-3xl p-8 md:p-12 mb-8 shadow-2xl">
+                
+                <!-- Property Type Selection -->
+                <div class="mb-8">
+                    <label class="block text-gold font-semibold mb-4 text-lg">İlan Tipi</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="property-type-btn bg-gold text-black py-4 rounded-xl font-bold text-lg hover:bg-opacity-90 transition-all shadow-lg" onclick="selectPropertyType(this, 'sale')">
+                            <i class="fas fa-home mr-2"></i>
+                            Satılık
+                        </button>
+                        <button class="property-type-btn glass border-2 border-gold text-gold py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-black transition-all" onclick="selectPropertyType(this, 'rent')">
+                            <i class="fas fa-key mr-2"></i>
+                            Kiralık
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Location Search -->
+                <div class="mb-8">
+                    <label class="block text-white font-semibold mb-3">Konum</label>
+                    <div class="relative">
+                        <i class="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-gold"></i>
+                        <input type="text" placeholder="İl, İlçe veya Mahalle ara..." class="w-full rounded-xl px-4 py-4 pl-12 text-lg">
+                    </div>
+                </div>
+
+                <!-- Price Range -->
+                <div class="mb-8">
+                    <label class="block text-white font-semibold mb-3">Fiyat Aralığı (₺)</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">Min</span>
+                            <input type="number" placeholder="0" class="w-full rounded-xl px-4 py-3 pl-16">
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">Max</span>
+                            <input type="number" placeholder="0" class="w-full rounded-xl px-4 py-3 pl-16">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Details Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-white font-semibold mb-3">Oda Sayısı</label>
+                        <select class="w-full rounded-xl px-4 py-3 bg-gray-800 border border-gray-700 text-white">
+                            <option value="">Seçiniz</option>
+                            <option value="1">1+0</option>
+                            <option value="1.5">1+1</option>
+                            <option value="2">2+1</option>
+                            <option value="3">3+1</option>
+                            <option value="4">4+1</option>
+                            <option value="5">5+1 ve üzeri</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-white font-semibold mb-3">Alan (m²)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" placeholder="Min" class="w-full rounded-xl px-3 py-3 text-sm">
+                            <input type="number" placeholder="Max" class="w-full rounded-xl px-3 py-3 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-white font-semibold mb-3">Bina Yaşı</label>
+                        <select class="w-full rounded-xl px-4 py-3 bg-gray-800 border border-gray-700 text-white">
+                            <option value="">Seçiniz</option>
+                            <option value="0">0 (Yeni)</option>
+                            <option value="1-5">1-5 Yıl</option>
+                            <option value="6-10">6-10 Yıl</option>
+                            <option value="11-15">11-15 Yıl</option>
+                            <option value="16-20">16-20 Yıl</option>
+                            <option value="21+">21+ Yıl</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters Toggle -->
+                <div class="mb-6">
+                    <button onclick="toggleAdvancedFilters()" class="text-gold hover:text-white transition-all flex items-center">
+                        <i class="fas fa-sliders-h mr-2"></i>
+                        <span>Gelişmiş Filtreler</span>
+                        <i class="fas fa-chevron-down ml-2" id="advancedIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Advanced Filters (Hidden by default) -->
+                <div id="advancedFilters" class="hidden mb-8">
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="text-white font-semibold mb-4">Ekstra Özellikler</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Asansör</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Otopark</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Balkon</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Mobilyalı</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Güvenlik</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 rounded border-gray-600">
+                                <span>Spor Salonu</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search Button -->
+                <button onclick="searchProperties()" class="w-full bg-gold text-black py-4 rounded-xl font-bold text-lg hover:bg-opacity-90 transition-all shadow-lg">
+                    <i class="fas fa-search mr-2"></i>
+                    Ev Ara
+                </button>
+                
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-white">
+                        <span id="resultCount">0</span> İlan Bulundu
+                    </h2>
+                    <select class="rounded-lg px-4 py-2 bg-gray-800 border border-gray-700 text-white">
+                        <option>Önerilen</option>
+                        <option>Fiyat (Düşükten Yükseğe)</option>
+                        <option>Fiyat (Yüksekten Düşüğe)</option>
+                        <option>Yeni İlanlar</option>
+                    </select>
+                </div>
+
+                <!-- Property Cards Grid -->
+                <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Property cards will be inserted here via JavaScript -->
+                </div>
+            </div>
+            
+            <!-- AI Support Button -->
+            <div class="text-center mt-8">
+                <button 
+                    id="aiSupportBtn"
+                    class="glass-strong border-2 border-gold text-gold px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-black transition-all shadow-lg inline-flex items-center space-x-3">
+                    <i class="fas fa-robot text-2xl"></i>
+                    <span>AI Asistan ile Ara</span>
+                </button>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- CRM Modal (Hidden by default) -->
+    <div id="crmModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6">
+        <div class="glass-strong rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gray-800">
+                    <i class="fas fa-robot text-gold mr-3"></i>
+                    AI Asistan
+                </h2>
+                <button onclick="closeCRM()" class="text-gray-600 hover:text-gray-800 text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- CRM Content Area -->
+            <div id="crmContent" class="bg-gradient-to-br from-amber-100 to-orange-50 rounded-2xl p-6 min-h-[400px]">
+                <p class="text-gray-400 text-center">
+                    <i class="fas fa-spinner fa-spin text-gold text-3xl mb-4"></i>
+                    <br>
+                    CRM sistemi yükleniyor...
+                </p>
+                <!-- Buraya CRM sisteminizi entegre edeceksiniz -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Falling Stars Animation
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 80; // Increased number of stars for continuous effect
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random size
+                const sizes = ['small', 'medium', 'large'];
+                star.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                
+                // Random horizontal position
+                star.style.left = Math.random() * 100 + '%';
+                
+                // Random animation duration (8-20 seconds for varied speeds)
+                star.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                
+                // Random delay spread across a wider range for continuous flow
+                star.style.animationDelay = (Math.random() * 20) + 's';
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Initialize stars on page load
+        window.addEventListener('load', createStars);
+
+        let selectedPropertyType = 'sale';
+        
+        // Property Type Selection
+        function selectPropertyType(button, type) {
+            selectedPropertyType = type;
+            
+            // Reset all buttons
+            document.querySelectorAll('.property-type-btn').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-black');
+                btn.classList.add('glass', 'border-2', 'border-gold', 'text-gold');
+            });
+            
+            // Activate selected button
+            button.classList.remove('glass', 'border-2', 'border-gold', 'text-gold');
+            button.classList.add('bg-gold', 'text-black');
+        }
+
+        // Toggle Advanced Filters
+        function toggleAdvancedFilters() {
+            const filters = document.getElementById('advancedFilters');
+            const icon = document.getElementById('advancedIcon');
+            
+            if (filters.classList.contains('hidden')) {
+                filters.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                filters.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Search Properties
+        function searchProperties() {
+            const resultsSection = document.getElementById('resultsSection');
+            const propertyGrid = document.getElementById('propertyGrid');
+            const resultCount = document.getElementById('resultCount');
+            
+            // Show results section
+            resultsSection.classList.remove('hidden');
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Sample property data
+            const sampleProperties = [
+                {
+                    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500',
+                    title: 'Modern Şehir Dairesi',
+                    location: 'İstanbul, Beşiktaş',
+                    price: '12.500.000',
+                    rooms: '3+1',
+                    area: '145',
+                    age: '2',
+                    type: 'sale'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500',
+                    title: 'Deniz Manzaralı Villa',
+                    location: 'İzmir, Çeşme',
+                    price: '25.000',
+                    rooms: '4+1',
+                    area: '220',
+                    age: '0',
+                    type: 'rent'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500',
+                    title: 'Lüks Rezidans',
+                    location: 'Ankara, Çankaya',
+                    price: '8.750.000',
+                    rooms: '2+1',
+                    area: '120',
+                    age: '1',
+                    type: 'sale'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500',
+                    title: 'Bahçeli Dubleks',
+                    location: 'Bursa, Nilüfer',
+                    price: '18.000',
+                    rooms: '5+1',
+                    area: '280',
+                    age: '3',
+                    type: 'rent'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=500',
+                    title: 'Merkezi Daire',
+                    location: 'İstanbul, Kadıköy',
+                    price: '6.200.000',
+                    rooms: '2+1',
+                    area: '95',
+                    age: '5',
+                    type: 'sale'
+                },
+                {
+                    image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=500',
+                    title: 'Yeni Yapı Daire',
+                    location: 'Antalya, Lara',
+                    price: '22.500',
+                    rooms: '3+1',
+                    area: '160',
+                    age: '0',
+                    type: 'rent'
+                }
+            ];
+            
+            // Filter by property type
+            const filteredProperties = sampleProperties.filter(p => p.type === selectedPropertyType);
+            resultCount.textContent = filteredProperties.length;
+            
+            // Generate property cards
+            propertyGrid.innerHTML = filteredProperties.map(property => `
+                <div class="glass rounded-2xl overflow-hidden transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${property.image}" alt="${property.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-gold text-black px-3 py-1 rounded-full text-sm font-bold">
+                            ${property.type === 'sale' ? 'Satılık' : 'Kiralık'}
+                        </div>
+                        <button class="absolute top-4 left-4 bg-white bg-opacity-20 backdrop-blur-sm text-white w-10 h-10 rounded-full hover:bg-opacity-30 transition-all">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-white mb-2">${property.title}</h3>
+                        <p class="text-gray-400 text-sm mb-3 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gold"></i>
+                            ${property.location}
+                        </p>
+                        <div class="flex items-center justify-between mb-3 text-sm text-gray-400">
+                            <span><i class="fas fa-door-open mr-1 text-gold"></i> ${property.rooms}</span>
+                            <span><i class="fas fa-ruler-combined mr-1 text-gold"></i> ${property.area} m²</span>
+                            <span><i class="fas fa-calendar mr-1 text-gold"></i> ${property.age} Yaş</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-700">
+                            <span class="text-2xl font-bold text-gold">₺${property.price}</span>
+                            <button class="bg-gold text-black px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all text-sm">
+                                Detaylar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // AI Support - Safir Integration
+        const aiSupportBtn = document.getElementById('aiSupportBtn');
+        
+        aiSupportBtn.addEventListener('click', () => {
+            // Safir uygulamasını yeni pencerede aç
+            const safirWindow = window.open('http://localhost:3000', 'Safir AI Asistan', 'width=1200,height=800,resizable=yes,scrollbars=yes');
+            
+            if (!safirWindow) {
+                alert('Pop-up engelleyiciniz kapalı olmalı. Lütfen ayarlarınızı kontrol edin.');
+            }
+        });
+        
+        function closeCRM() {
+            crmModal.classList.add('hidden');
+        }
+        
+        function loadCRM() {
+            const crmContent = document.getElementById('crmContent');
+            
+            setTimeout(() => {
+                crmContent.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-robot text-gold text-6xl mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-4">AI Asistanınız Hazır!</h3>
+                        <p class="text-gray-400 mb-6">
+                            Yapay zeka asistanımız size en uygun evleri bulmak için hazır.
+                            <br>
+                            İhtiyaçlarınızı anlatın, size özel öneriler alalım.
+                        </p>
+                        <div class="glass rounded-xl p-6 text-left max-w-2xl mx-auto">
+                            <p class="text-gray-300 mb-4">
+                                <i class="fas fa-comments text-gold mr-2"></i>
+                                <strong>AI Asistan Yetenekleri:</strong>
+                            </p>
+                            <ul class="text-gray-400 space-y-2 text-sm">
+                                <li>• Doğal dil ile ev arama</li>
+                                <li>• Akıllı fiyat önerileri</li>
+                                <li>• Mahalle analizi ve tavsiyeleri</li>
+                                <li>• Benzer ev önerileri</li>
+                                <li>• 7/24 anlık destek</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }, 1500);
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCRM();
+            }
+        });
+        
+        // Close modal on outside click
+        crmModal.addEventListener('click', (e) => {
+            if (e.target === crmModal) {
+                closeCRM();
+            }
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 10, 20, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 10, 20, 0.75)';
+            }
+        });
+        
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            console.log('Giriş:', email);
+            closeLoginModal();
+            showNotification('Giriş Yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Register Modal Functions
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const surname = document.getElementById('registerSurname').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            console.log('Kayıt:', name, surname, email);
+            closeRegisterModal();
+            showNotification('Kayıt yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const notificationModal = document.getElementById('notificationModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+            if (event.target == notificationModal) {
+                closeNotificationModal();
+            }
+        }
+
+        // Notification Modal Functions
+        function showNotification(message) {
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.add('active');
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Giriş Yap</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="loginEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="loginPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Giriş Yap
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Hesabınız yok mu? <a href="#" onclick="openRegisterModal(); return false;" class="text-gold hover:underline">Kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-6xl text-gold mb-4"></i>
+                <h3 id="notificationMessage" class="text-2xl font-bold text-gold"></h3>
+            </div>
+            <button onclick="closeNotificationModal()" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Kayıt Ol</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">İsim</label>
+                    <input type="text" id="registerName" required class="modal-input" placeholder="Adınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Soyisim</label>
+                    <input type="text" id="registerSurname" required class="modal-input" placeholder="Soyadınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="registerEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="registerPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Kayıt Ol
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Zaten hesabınız var mı? <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" class="text-gold hover:underline">Giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-gold border-opacity-20" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="logo-m">M</span>
+                        <span class="text-gold text-2xl font-bold tracking-wider">METRIA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gayrimenkul sektöründe yapay zeka ile geleceği bugüne taşıyoruz. Lüks, güven ve teknoloji.
+                    </p>
+                </div>
+                
+                <!-- Hizmetler -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="ev.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Bulun</a></li>
+                        <li><a href="yukle.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Yükleyin</a></li>
+                        <li><a href="kaktus.html" class="text-gray-400 hover:text-gold transition-colors">Kaktüs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- İletişim -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-3 text-gold"></i>
+                            <span>+90 (212) 555 0100</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <span>info@metria.com.tr</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gold"></i>
+                            <span>Maslak, İstanbul</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gold border-opacity-20 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Metria. Tüm hakları saklıdır. Yapay zeka destekli gayrimenkul çözümleri.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>

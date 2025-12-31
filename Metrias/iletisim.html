@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bize Ulaşın - METRIA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050A14;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+        }
+        
+        .glass-strong {
+            background: rgba(5, 10, 20, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 230, 211, 0.3);
+        }
+        
+        /* Custom Colors */
+        .text-gold {
+            color: #F5E6D3;
+        }
+        
+        .bg-gold {
+            background-color: #F5E6D3;
+        }
+        
+        .border-gold {
+            border-color: #F5E6D3;
+        }
+        
+        .bg-deep-navy {
+            background-color: #050A14;
+        }
+        
+        /* Logo Animation */
+        .logo-m {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #F5E6D3;
+            text-shadow: 0 0 20px rgba(245, 230, 211, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(245, 230, 211, 0.5); }
+            to { text-shadow: 0 0 20px rgba(245, 230, 211, 0.8), 0 0 30px rgba(245, 230, 211, 0.4); }
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #F5E6D3;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(245, 230, 211, 0.5);
+        }
+        
+        .nav-link:hover {
+            color: #F5E6D3;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Navbar Parıltı Efekti */
+        @keyframes navbarSparkle {
+            0%, 100% {
+                box-shadow: 0 2px 20px rgba(245, 230, 211, 0.1);
+            }
+            50% {
+                box-shadow: 0 2px 40px rgba(245, 230, 211, 0.3);
+            }
+        }
+        
+        nav.glass-strong {
+            animation: navbarSparkle 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        nav.glass-strong:hover {
+            background: rgba(5, 10, 20, 0.85);
+            box-shadow: 0 4px 30px rgba(245, 230, 211, 0.4);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: rgba(5, 10, 20, 0.95);
+            border: 2px solid rgba(245, 230, 211, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(245, 230, 211, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(245, 230, 211, 0.2);
+        }
+        
+        /* Form Input Styles */
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 230, 211, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #F5E6D3;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Contact Info Card */
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateX(5px);
+            background: rgba(245, 230, 211, 0.05);
+        }
+        
+        /* Social Icon */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            color: #F5E6D3;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-strong">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="navbar-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="logo.jpg" alt="Metria Logo" style="height: 40px; width: auto; border-radius: 8px;">
+                    <span style="color: white; font-weight: 700; font-size: 1.2rem; font-family: 'Inter', sans-serif;">METRIA</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 ml-auto mr-6">
+                    <a href="index.html" class="nav-link text-white font-medium">Ana Sayfa</a>
+                    <a href="hizmetler.html" class="nav-link text-white font-medium">Hizmetlerimiz</a>
+                    <a href="yukle.html" class="nav-link text-white font-medium">Evinizi Yükleyin</a>
+                    <a href="ev.html" class="nav-link text-white font-medium">Evinizi Bulun</a>
+                    <a href="kaktus.html" class="nav-link text-white font-medium">Kaktüs</a>
+                    <a href="iletisim.html" class="nav-link text-gold font-medium">İletişim</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button onclick="openLoginModal()" class="border-2 border-gold text-gold px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-black transition-all duration-300">
+                    Giriş Yap
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <section class="pt-32 pb-20 px-6 min-h-screen" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Left Side - Contact Form -->
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+                        Bize Ulaşın
+                    </h1>
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">
+                        Her türlü sorunuz için formu doldurun, size en kısa sürede geri dönüş yapalım.
+                    </p>
+                    
+                    <!-- Contact Form -->
+                    <form id="contactForm" class="space-y-6" onsubmit="handleContactSubmit(event)">
+                        <!-- Name -->
+                        <div>
+                            <input 
+                                type="text" 
+                                name="name"
+                                id="contactName"
+                                placeholder="Adınız Soyadınız"
+                                class="w-full px-5 py-4 rounded-xl"
+                                required>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div>
+                            <input 
+                                type="email" 
+                                name="email"
+                                id="contactEmail"
+                                placeholder="E-posta Adresiniz"
+                                class="w-full px-5 py-4 rounded-xl"
+                                required>
+                        </div>
+                        
+                        <!-- Message -->
+                        <div>
+                            <textarea 
+                                rows="6"
+                                name="message"
+                                id="contactMessage"
+                                placeholder="Mesajınız buraya yazın..."
+                                class="w-full px-5 py-4 rounded-xl resize-none"
+                                required></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit"
+                            class="w-full bg-gold text-black py-4 rounded-xl font-bold text-lg hover:bg-opacity-90 transition-all shadow-lg">
+                            Mesajı Gönder
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Right Side - Contact Info -->
+                <div class="space-y-8">
+                    
+                    <!-- E-posta -->
+                    <div class="glass-strong rounded-2xl p-6 contact-card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-gold bg-opacity-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-2">E-posta</h3>
+                                <p class="text-gray-300 mb-1">Tüm sorularınız için bize yazın.</p>
+                                <a href="mailto:info@metria.com" class="text-white hover:text-gold transition-colors">
+                                    info@metria.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Telefon -->
+                    <div class="glass-strong rounded-2xl p-6 contact-card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-gold bg-opacity-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-2xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-2">Telefon</h3>
+                                <p class="text-gray-300 mb-1">Bizi misafir saatleri içinde arayın.</p>
+                                <a href="tel:+902121234567" class="text-white hover:text-gold transition-colors">
+                                    +90 212 123 45 67
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ofisimiz -->
+                    <div class="glass-strong rounded-2xl p-6 contact-card">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-gold bg-opacity-10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-2">Ofisimiz</h3>
+                                <p class="text-white">
+                                    Teknoloji Cad. No:1 34000<br>
+                                    İstanbul, Türkiye
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sosyal Medyada Biz -->
+                    <div class="glass-strong rounded-2xl p-6">
+                        <h3 class="text-xl font-bold text-gold mb-6">Sosyal Medyada Biz</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gold bg-opacity-10 rounded-lg flex items-center justify-center social-icon text-white hover:bg-opacity-20">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gold bg-opacity-10 rounded-lg flex items-center justify-center social-icon text-white hover:bg-opacity-20">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gold bg-opacity-10 rounded-lg flex items-center justify-center social-icon text-white hover:bg-opacity-20">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gold bg-opacity-10 rounded-lg flex items-center justify-center social-icon text-white hover:bg-opacity-20">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                        </div>
+                        <div class="mt-4">
+                            <a href="#" class="text-gold hover:underline">@metriaemlak</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 px-6 border-t border-gold border-opacity-20" style="background: rgba(5, 10, 20, 0.95);">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="logo-m">M</span>
+                        <span class="text-gold text-2xl font-bold tracking-wider">METRIA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Gayrimenkul sektöründe yapay zeka ile geleceği bugüne taşıyoruz. Lüks, güven ve teknoloji.
+                    </p>
+                </div>
+                
+                <!-- Hizmetler -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="ev.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Bulun</a></li>
+                        <li><a href="yukle.html" class="text-gray-400 hover:text-gold transition-colors">Evinizi Yükleyin</a></li>
+                        <li><a href="kaktus.html" class="text-gray-400 hover:text-gold transition-colors">Kaktüs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- İletişim -->
+                <div class="text-center">
+                    <h4 class="text-gold font-bold text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-3 text-gold"></i>
+                            <span>+90 (212) 555 0100</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <span>info@metria.com.tr</span>
+                        </li>
+                        <li class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gold"></i>
+                            <span>Maslak, İstanbul</span>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gold border-opacity-20 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Metria. Tüm hakları saklıdır. Yapay zeka destekli gayrimenkul çözümleri.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Handle form submission and save to localStorage
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Create message object
+            const messageData = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                message: message,
+                date: new Date().toLocaleString('tr-TR')
+            };
+            
+            // Save to localStorage
+            let messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            messages.unshift(messageData);
+            localStorage.setItem('contactMessages', JSON.stringify(messages));
+            
+            // Log to console for admin viewing
+            console.log('📩 Yeni Mesaj Alındı:', messageData);
+            console.log('📊 Toplam Mesaj Sayısı:', messages.length);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Show thank you modal
+            openThankYouModal();
+        }
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 10, 20, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 10, 20, 0.75)';
+            }
+        });
+        
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            console.log('Giriş:', email);
+            closeLoginModal();
+            showNotification('Giriş Yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Register Modal Functions
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const surname = document.getElementById('registerSurname').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            console.log('Kayıt:', name, surname, email);
+            closeRegisterModal();
+            showNotification('Kayıt yapılmıştır. Teşekkür ederiz.');
+        }
+        
+        // Thank You Modal Functions
+        function openThankYouModal() {
+            document.getElementById('thankYouModal').classList.add('active');
+        }
+        
+        function closeThankYouModal() {
+            document.getElementById('thankYouModal').classList.remove('active');
+        }
+        
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const thankYouModal = document.getElementById('thankYouModal');
+            const notificationModal = document.getElementById('notificationModal');
+            if (event.target == loginModal) {
+                closeLoginModal();
+            }
+            if (event.target == registerModal) {
+                closeRegisterModal();
+            }
+            if (event.target == thankYouModal) {
+                closeThankYouModal();
+            }
+            if (event.target == notificationModal) {
+                closeNotificationModal();
+            }
+        }
+
+        // Notification Modal Functions
+        function showNotification(message) {
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.add('active');
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notificationModal').classList.remove('active');
+        }
+    </script>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Giriş Yap</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="loginEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="loginPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Giriş Yap
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Hesabınız yok mu? <a href="#" onclick="openRegisterModal(); return false;" class="text-gold hover:underline">Kayıt olun</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gold">Kayıt Ol</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 mb-2">İsim</label>
+                    <input type="text" id="registerName" required class="modal-input" placeholder="Adınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Soyisim</label>
+                    <input type="text" id="registerSurname" required class="modal-input" placeholder="Soyadınız">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">E-posta</label>
+                    <input type="email" id="registerEmail" required class="modal-input" placeholder="ornek@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 mb-2">Şifre</label>
+                    <input type="password" id="registerPassword" required class="modal-input" placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                    Kayıt Ol
+                </button>
+                
+                <p class="text-center text-gray-400 text-sm">
+                    Zaten hesabınız var mı? <a href="#" onclick="closeRegisterModal(); openLoginModal(); return false;" class="text-gold hover:underline">Giriş yapın</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-6xl text-gold mb-4"></i>
+                <h3 id="notificationMessage" class="text-2xl font-bold text-gold"></h3>
+            </div>
+            <button onclick="closeNotificationModal()" class="w-full bg-gold text-black py-3 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div id="thankYouModal" class="modal">
+        <div class="modal-content">
+            <div class="text-center">
+                <div class="inline-block p-4 rounded-full bg-gold/20 mb-6">
+                    <i class="fas fa-check-circle text-5xl text-gold"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gold mb-4">Teşekkür Ederiz!</h2>
+                <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                    Geri bildiriminiz için teşekkür ederiz.<br>
+                    En kısa sürede dönüş yapacağız.
+                </p>
+                <button onclick="closeThankYouModal()" class="bg-gold hover:bg-opacity-90 text-black px-8 py-3 rounded-lg font-bold transition-all shadow-lg">
+                    Tamam
+                </button>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
